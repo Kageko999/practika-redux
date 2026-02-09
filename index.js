@@ -55,7 +55,7 @@ app.post('/tasks', async (req, res) => {
         // TODO: Валидация - проверить, что title заполнен
         // Подсказки:
         // 1. Проверить: !title || !title.toString().trim()
-        if (!title || !title.toString().trim) {
+        if (!title || !title.toString().trim()) {
             return res.status(400).json({ error: 'Название обязательно' })
         }
 
@@ -64,13 +64,17 @@ app.post('/tasks', async (req, res) => {
         // TODO: Валидация - проверить, что description заполнен
         // Если пусто: return res.status(400).json({ error: 'Описание обязательно' });
 
+        if (!description || !description.toString().trim()) {
+            return res.status(400).json({ error: 'Описание обязательно' });
+        }
+
         // TODO: Валидация - проверить, что priority один из: 'low', 'medium', 'high'
         // Подсказки:
         // 1. Создайте массив допустимых значений: const validPriorities = ['low', 'medium', 'high'];
         // 2. Проверить: !validPriorities.includes(priority)
         // 3. Если не валидно: return res.status(400).json({ error: 'Приоритет должен быть: low, medium или high' });
 
-        const validPriroties = ['low', 'mwdium', 'high']
+        const validPriroties = ['low', 'medium', 'high']
 
         if (!validPriroties.includes(priority)) {
             return res.status(400).json({ error: 'Приоритет должен быть: low, medium или high' })
@@ -171,7 +175,7 @@ app.delete('/tasks/:id', async (req, res) => {
 
         if (result.rows.length === 0) return res.status(404).json({ error: 'Задача не найдена' });
 
-        res.json({ id: result.rows[0].id})
+        res.json({ id: result.rows[0].id })
 
         // TODO: Вернуть id удаленной задачи
         // res.json({ id: result.rows[0].id });
@@ -179,7 +183,7 @@ app.delete('/tasks/:id', async (req, res) => {
     } catch (err) {
         console.error(err);
         // TODO: Вернуть ошибку с статусом 500
-        res.status(500).json({error: 'Ошибка при удалении'})
+        res.status(500).json({ error: 'Ошибка при удалении' })
     }
 });
 
