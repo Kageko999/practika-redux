@@ -36,7 +36,7 @@ app.get('/tasks', async (req, res) => {
 
     } catch (err) {
         console.error(err);
-        res.status(500).json({ error: 'Внутри серверная ошибка' })
+        res.status(500).json({ error: 'Внутренняя ошибка сервера' })
         // TODO: Вернуть ошибку с статусом 500
         // res.status(500).json({ error: 'Внутренняя ошибка сервера' });
     }
@@ -74,9 +74,11 @@ app.post('/tasks', async (req, res) => {
         // 2. Проверить: !validPriorities.includes(priority)
         // 3. Если не валидно: return res.status(400).json({ error: 'Приоритет должен быть: low, medium или high' });
 
-        const validPriroties = ['low', 'medium', 'high']
+        const validPriorities = ['low', 'medium', 'high']
 
-        if (!validPriroties.includes(priority)) {
+// validPriroties
+
+        if (!validPriorities.includes(priority)) {
             return res.status(400).json({ error: 'Приоритет должен быть: low, medium или high' })
         }
 
@@ -166,7 +168,7 @@ app.put('/tasks/:id', async (req, res) => {
     } catch (err) {
         console.error(err);
         // TODO: Вернуть ошибку с статусом 500
-        res.status(500).json({ error: "Ошибка при добавлении" })
+        res.status(500).json({ error: "Ошибка при обновлении" })
     }
 });
 
@@ -184,7 +186,7 @@ app.delete('/tasks/:id', async (req, res) => {
         // 1. SQL: DELETE FROM tasks WHERE id = $1 RETURNING id
         // 2. Параметры: [id]
         // 3. const result = await pool.query('SQL', [параметры]);
-        const result = await pool.query(' DELETE FROM tasks WHERE id = $1 RETURNING id', [id])
+        const result = await pool.query('DELETE FROM tasks WHERE id = $1 RETURNING id', [id])
 
         // TODO: Проверить, что задача была найдена и удалена
         // Подсказки:
