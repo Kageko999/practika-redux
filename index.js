@@ -87,8 +87,8 @@ app.post('/tasks', async (req, res) => {
         // 3. Если не валидно: return res.status(400).json({ error: 'Статус должен быть: todo, in_progress или done' });
 
         const validStatuses = ['todo', 'in_progress', 'done']
-        if (!validPriroties.includes(status)) {
-            res.status(400).json({ error: 'Статус должен быть: todo, in_progress или done' })
+        if (!validStatuses.includes(status)) {
+            return res.status(400).json({ error: 'Статус должен быть: todo, in_progress или done' })
         }
 
         // TODO: Выполнить INSERT запрос
@@ -98,7 +98,7 @@ app.post('/tasks', async (req, res) => {
         // 3. Передайте параметры: [title.trim(), description.trim(), priority, status]
         // 4. const result = await pool.query('SQL', [параметры]);
 
-        const result = await pool.query('INSERT INTO tasks (title, description, priority, status) VALUES ($1, $2, $3, $4) RETURNING *', [title, description, priority, status])
+        const result = await pool.query('INSERT INTO tasks (title, description, priority, status) VALUES ($1, $2, $3, $4) RETURNING *', [title.trim(), description.trim(), priority, status])
 
         res.status(201).json(result.rows[0])
         // TODO: Вернуть созданную задачу со статусом 201
@@ -125,6 +125,24 @@ app.put('/tasks/:id', async (req, res) => {
         const { title, description, priority, status } = req.body;
 
         // TODO: Валидация полей (аналогично POST /tasks)
+
+        if (!title || !title.toString().trim()) {
+            return res.status(400).json({ error: 'Название обязательно' })
+        }
+
+        if (!description || !description.toString().trim()) {
+            return res.status(400).json({ error: 'Описание обязательно' })
+        }
+
+        const validPriorities = ['low', 'medium', 'high']
+        if (!validPriorities.includes(priority)) {
+            return res.status(400).json({ error: 'Приоритет должен быть: low, medium или high' })
+        }
+
+        const validStatuses = ['todo', 'in_progress', 'done']
+        if (!validStatuses.includes(status)) {
+            return res.status(400).json({ error: 'Статус должен быть: todo, in_progress или done' })
+        }
 
         // TODO: Выполнить UPDATE запрос
         // Подсказки:
